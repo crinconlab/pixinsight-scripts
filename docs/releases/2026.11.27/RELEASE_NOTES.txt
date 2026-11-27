@@ -1,0 +1,9 @@
+C_Rinconlab suite 2026.11.27
+RGB Ha Blend 0.15.9
+
+Four explicit modes: Blind solving, ImageSolver, Stars (default), Already solved.
+Blind solving reuses astrometry or solves missing RGB/Dual Band solutions, offering manual ImageSolver if unavailable or unsuccessful. ImageSolver mode opens the manual solver for missing solutions. Already solved requires both solutions and reprojects; it does not mean already registered. Stars uses stellar registration, with RGB astrometry required for SPCC. Existing solutions are retained and adjusted for common-field cropping. No automatic database downloads. Input originals remain unchanged.
+
+Validation: author reported success with all four modes and the separate simulated missing-index test. Simulated regression checks cover solver success, reuse, failure, cancellation and fallback. The simulated missing-index test does not prove native detection of an absent database. Native signature verification and package verification are still required.
+
+Other script versions are retained from main at 68af4d6932e17e483d6fe65fd1af37152cc9441c, including PolyMask 1.0.1.

@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "checks": [
+    "solver helper loaded in native V8",
+    "native index availability API exists",
+    "native solver mode constants",
+    "four registration choices",
+    "Stars default",
+    "blind solution reused without manual solver",
+    "missing-index fallback",
+    "fallback cancel",
+    "retained signature: RGB_Ha_Blend.js",
+    "retained signature: FITS_XISF_Header_Editor_EN.js",
+    "retained signature: Mezcla_Focales.js",
+    "retained signature: PolyMask_EN.js",
+    "retained signature: ProtectedPaths.jsh",
+    "retained signature: PolyMaskProjects.jsh"
+  ],
+  "signatures": [
+    {
+      "file": "RGB_Ha_Blend.js",
+      "valid": true,
+      "developerId": "Carlos_Rincon_Astrophoto"
+    },
+    {
+      "file": "FITS_XISF_Header_Editor_EN.js",
+      "valid": true,
+      "developerId": "Carlos_Rincon_Astrophoto"
+    },
+    {
+      "file": "Mezcla_Focales.js",
+      "valid": true,
+      "developerId": "Carlos_Rincon_Astrophoto"
+    },
+    {
+      "file": "PolyMask_EN.js",
+      "valid": true,
+      "developerId": "Carlos_Rincon_Astrophoto"
+    },
+    {
+      "file": "ProtectedPaths.jsh",
+      "valid": true,
+      "developerId": "Carlos_Rincon_Astrophoto"
+    },
+    {
+      "file": "PolyMaskProjects.jsh",
+      "valid": true,
+      "developerId": "Carlos_Rincon_Astrophoto"
+    }
+  ]
+}

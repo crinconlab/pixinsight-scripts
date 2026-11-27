@@ -1,16 +1,18 @@
-RGB HA BLEND — VERSION 0.15.7
+RGB HA BLEND — VERSION 0.15.9
 Copyright © Carlos Rincón 2026
 
-MANUAL VALIDATION
-Local test build: native regression checks passed; manual validation of this revision is pending.
+VALIDATION
+Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
 
 INPUT PREPARATION
 Both images must be linear, gradient-corrected and color-calibrated. RGB must have three channels. Dual Band may be RGB or monochrome. A display STF is allowed. Original inputs are never edited.
 
+Before running RGB Ha Blend, we recommend applying noise reduction with MLDenoise to both the RGB and Dual Band images. This is optional; the script does not run MLDenoise automatically.
+
 REGISTRATION AND AUTOMATIC CROP
 RGB defines the pixel grid. Align using stars (default) uses native StarAlignment with a geometric registration mask. The largest axis-aligned rectangle fully inside that mask is retained, with a two-pixel interpolation guard if borders were removed. Both copies receive exactly the same crop. The mask is geometric: real dark pixels are not treated as missing coverage. Existing padding already present inside an input is not detected. Inputs need enough stars and overlapping field; different scales/rotations can be handled within StarAlignment's matching limits. If registration fails, review your data rather than accepting an unregistered blend.
-Align using astrometry supports already solved Dual Band images, including starless images. Its WCS is reprojected onto RGB with the official ImageReprojection backend. Coverage comes from reprojecting a constant-one image with the same geometry. This relies on the accuracy of both astrometric solutions; it is not a further stellar refinement.
-Images are already aligned bypasses registration and crop, requiring matching dimensions and your assurance that the pixel grids match. It preserves any existing padding. Do not select it just because two images have the same dimensions.
+Align using astrometry reuses the Dual Band solution or opens Image Solver on its temporary copy when absent. Unsolved images need enough stars; starless images must already have a valid solution. Its WCS is reprojected onto RGB with the official ImageReprojection backend. Coverage comes from reprojecting a constant-one image with the same geometry. This relies on the accuracy of both astrometric solutions; it is not a further stellar refinement.
+Already solved requires valid astrometry on both images and reprojects Dual Band onto RGB. Blind solving reuses solutions or attempts blind solving, offering ImageSolver if unavailable or unsuccessful. No databases are downloaded automatically.
 
 ASTROMETRY
 RGB's solution is reused; if absent, Image Solver opens on a temporary RGB copy. An unsolved starless RGB cannot be solved: provide a valid solution first. The script never blindly copies an unregistered Dual Band solution onto RGB. The crop shifts the astrometric reference pixel and all image control points, preserves spline-generation parameters, regenerates the native solution and checks sky coordinates at three points. The final SPCC-calibrated image receives the cropped RGB solution. Registration/crop are cached during intensity changes and recreated after Back.
@@ -31,11 +33,8 @@ STATUS AND CONSOLE
 Blue text describes the task. The bar gives processing-stage percentages, not time estimates, and may remain fixed during native operations. Input controls are disabled during updates. The script does not explicitly open the process console and hides it at stage boundaries; native processes may still bring it forward. Technical messages remain available for troubleshooting.
 
 INSTALLATION
-When updating an existing collection, replace RGB_Ha_Blend.js only and retain the other scripts and icons. For a standalone installation keep ProtectedPaths.jsh and icons/ beside this script. Update Script > Feature Scripts and launch RGB Ha Blend. Help works before selecting images; Save manual .txt exports these instructions.
+Update through the signed collection package. For manual updates, keep the matching RGB_Ha_Blend.js and RGB_Ha_Blend.xsgn together and retain dependencies and icons. For a standalone installation keep ProtectedPaths.jsh and icons/ beside this script. Update Script > Feature Scripts and launch RGB Ha Blend. Help works before selecting images; Save manual .txt exports these instructions.
 
 VALIDATION LIMITS
 Native tests use synthetic stars, real registration masks and astrometric coordinate comparisons after cropping. Automated calibration tests inject a calibration callback: validate a complete run with your installed SPCC catalog and real astrophotography data.
 
-OPTIONAL NOISE REDUCTION
-Before running RGB Ha Blend, we recommend applying noise reduction with MLDenoise to both the RGB and Dual Band images.
-This is a recommendation, not a requirement. The script does not run MLDenoise automatically.

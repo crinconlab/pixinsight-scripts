@@ -1,5 +1,5 @@
 // Copyright © Carlos Rincón 2026
-// Local test build: native regression checks passed; manual validation of this revision is pending.
+// Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
 #engine v8
 #include "ProtectedPaths.jsh"
 #include <pjsr/StdIcon.jsh>
@@ -14,15 +14,15 @@ CoreApplication.ensureMinimumVersion(1,9,6);
 #include <pjsr/astrometry/ImageReprojection.js>
 #feature-id CrinconlabRGBHaBlend : Crinconlab > RGB Ha Blend
 #feature-icon icons/rgb_dualband_orange_v2.svg
-#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.7. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Local test build: native regression checks passed; manual validation of this revision is pending.
+#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.9. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
 
 
 var RD_HELP_TEXT=[
-   "RGB HA BLEND \u2014 VERSION 0.15.7",
+   "RGB HA BLEND \u2014 VERSION 0.15.9",
    "Copyright \u00a9 Carlos Rinc\u00f3n 2026",
    "",
-   "MANUAL VALIDATION",
-   "Local test build: native regression checks passed; manual validation of this revision is pending.",
+   "VALIDATION",
+   "Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.",
    "",
    "INPUT PREPARATION",
    "Both images must be linear, gradient-corrected and color-calibrated. RGB must have three channels. Dual Band may be RGB or monochrome. A display STF is allowed. Original inputs are never edited.",
@@ -31,8 +31,8 @@ var RD_HELP_TEXT=[
    "",
    "REGISTRATION AND AUTOMATIC CROP",
    "RGB defines the pixel grid. Align using stars (default) uses native StarAlignment with a geometric registration mask. The largest axis-aligned rectangle fully inside that mask is retained, with a two-pixel interpolation guard if borders were removed. Both copies receive exactly the same crop. The mask is geometric: real dark pixels are not treated as missing coverage. Existing padding already present inside an input is not detected. Inputs need enough stars and overlapping field; different scales/rotations can be handled within StarAlignment's matching limits. If registration fails, review your data rather than accepting an unregistered blend.",
-   "Align using astrometry supports already solved Dual Band images, including starless images. Its WCS is reprojected onto RGB with the official ImageReprojection backend. Coverage comes from reprojecting a constant-one image with the same geometry. This relies on the accuracy of both astrometric solutions; it is not a further stellar refinement.",
-   "Images are already aligned bypasses registration and crop, requiring matching dimensions and your assurance that the pixel grids match. It preserves any existing padding. Do not select it just because two images have the same dimensions.",
+   "Align using astrometry reuses the Dual Band solution or opens Image Solver on its temporary copy when absent. Unsolved images need enough stars; starless images must already have a valid solution. Its WCS is reprojected onto RGB with the official ImageReprojection backend. Coverage comes from reprojecting a constant-one image with the same geometry. This relies on the accuracy of both astrometric solutions; it is not a further stellar refinement.",
+   "Already solved requires valid astrometry on both images and reprojects Dual Band onto RGB. Blind solving reuses solutions or attempts blind solving, offering ImageSolver if unavailable or unsuccessful. No databases are downloaded automatically.",
    "",
    "ASTROMETRY",
    "RGB's solution is reused; if absent, Image Solver opens on a temporary RGB copy. An unsolved starless RGB cannot be solved: provide a valid solution first. The script never blindly copies an unregistered Dual Band solution onto RGB. The crop shifts the astrometric reference pixel and all image control points, preserves spline-generation parameters, regenerates the native solution and checks sky coordinates at three points. The final SPCC-calibrated image receives the cropped RGB solution. Registration/crop are cached during intensity changes and recreated after Back.",
@@ -53,7 +53,7 @@ var RD_HELP_TEXT=[
    "Blue text describes the task. The bar gives processing-stage percentages, not time estimates, and may remain fixed during native operations. Input controls are disabled during updates. The script does not explicitly open the process console and hides it at stage boundaries; native processes may still bring it forward. Technical messages remain available for troubleshooting.",
    "",
    "INSTALLATION",
-   "When updating an existing collection, replace RGB_Ha_Blend.js only and retain the other scripts and icons. For a standalone installation keep ProtectedPaths.jsh and icons/ beside this script. Update Script > Feature Scripts and launch RGB Ha Blend. Help works before selecting images; Save manual .txt exports these instructions.",
+   "Update through the signed collection package. For manual updates, keep the matching RGB_Ha_Blend.js and RGB_Ha_Blend.xsgn together and retain dependencies and icons. For a standalone installation keep ProtectedPaths.jsh and icons/ beside this script. Update Script > Feature Scripts and launch RGB Ha Blend. Help works before selecting images; Save manual .txt exports these instructions.",
    "",
    "VALIDATION LIMITS",
    "Native tests use synthetic stars, real registration masks and astrometric coordinate comparisons after cropping. Automated calibration tests inject a calibration callback: validate a complete run with your installed SPCC catalog and real astrophotography data.",
@@ -63,7 +63,7 @@ class RD_HelpDialog extends Dialog
 {
 constructor()
 {
-   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.7";
+   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.9";
    this.manual=new TextBox(this);this.manual.readOnly=true;this.manual.text=RD_HELP_TEXT;
    this.manual.setScaledMinSize(700,460);
    this.exportButton=new PushButton(this);this.exportButton.text="Save manual .txt...";
@@ -127,12 +127,47 @@ function RD_solve(window,seedWindow)
    var engine=new ImageSolver;
    engine.initialize(seedWindow || window,false);
    engine.solverCfg.useActive=true;
+   if(typeof BlindSolverMode!=="undefined")engine.solverCfg.blindSolver=BlindSolverMode.Disabled;
    var dialog=new ImageSolverDialog(engine.solverCfg,engine.metadata,true);
    if(!dialog.execute())return false;
    engine.solverCfg=dialog.solverCfg;engine.solverCfg.useActive=true;
+   if(typeof BlindSolverMode!=="undefined")engine.solverCfg.blindSolver=BlindSolverMode.Disabled;
    engine.metadata=dialog.metadata;
    engine.solveImage(window);
-   if(!window.hasAstrometricSolution)throw new Error("Image Solver did not produce an astrometric solution. The composition is retained; SPCC will not run.");
+   if(!window.hasAstrometricSolution)throw new Error("Image Solver did not produce an astrometric solution. SPCC will not run; original inputs are unchanged.");
+   return true;
+}
+function RD_ensureSolution(window,seed,mode,label,services)
+{
+   if(window.hasAstrometricSolution)return true;
+   if(mode==="Solved")throw new Error(label+" has no astrometric solution. Choose Blind solving or ImageSolver, or supply a solved image.");
+   if(mode==="Blind")
+   {
+      try
+      {
+         if(services.blindSolve)services.blindSolve(window,seed);
+         else
+         {
+            var engine=new ImageSolver;engine.initialize(seed,false);
+            if(typeof BlindSolverMode==="undefined" || typeof engine.astrometricIndexFilePath!=="function")throw new Error("This ImageSolver version does not expose blind solving.");
+            if(!engine.astrometricIndexFilePath())throw new Error("No astrometric index is configured in Gaia preferences.");
+            engine.solverCfg.useActive=true;engine.solverCfg.blindSolver=BlindSolverMode.Always;
+            engine.solverCfg.showStars=false;engine.solverCfg.generateErrorImg=false;engine.solverCfg.generateDistortModel=false;
+            engine.solveImage(window);
+         }
+         if(window.hasAstrometricSolution)return true;
+         throw new Error("Blind solving did not produce an astrometric solution.");
+      }
+      catch(e)
+      {
+         if(console.abortRequested)throw e;
+         var text=label+": blind solving was unavailable or failed.\n"+String(e)+"\n\nOpen ImageSolver for this image? Cancel stops preparation; original images remain unchanged.";
+         var proceed=services.confirmFallback?services.confirmFallback(text):new MessageBox(text,"Astrometric solution",StdIcon_Warning,StdButton_Ok,StdButton_Cancel).execute()===StdButton_Ok;
+         if(!proceed)return false;
+      }
+   }
+   if(!(services.solve?services.solve(window,seed):RD_solve(window,seed)))return false;
+   if(!window.hasAstrometricSolution)throw new Error(label+": ImageSolver did not produce an astrometric solution. Originals remain unchanged.");
    return true;
 }
 function RD_getSPCC(icon)
@@ -298,7 +333,7 @@ function RD_prepareInputs(config,services,progress)
       if(!reference.hasAstrometricSolution)
       {
          step("Solving the RGB reference…",10);
-         if(!(services.solve?services.solve(reference,config.rgb.window):RD_solve(reference,config.rgb.window))){owned.forEach(RD_closeOwned);return null;}
+         if(!RD_ensureSolution(reference,config.rgb.window,config.registration || "Stars","RGB",services)){owned.forEach(RD_closeOwned);return null;}
       }
       if(!reference.hasAstrometricSolution)throw new Error("RGB requires an astrometric solution before registration.");
       dual=own(RD_cloneInput(config.dual));
@@ -307,10 +342,15 @@ function RD_prepareInputs(config,services,progress)
       {
          if(reference.mainView.image.width!==dual.mainView.image.width || reference.mainView.image.height!==dual.mainView.image.height)throw new Error("Already registered inputs must have the same pixel dimensions.");
       }
-      else if(mode==="Coordinates")
+      else if(mode==="Coordinates" || mode==="Blind" || mode==="Solved")
       {
          step("Checking Dual Band astrometry…",20);
-         if(!dual.hasAstrometricSolution)throw new Error("Coordinate registration requires an existing astrometric solution on Dual Band. Use star registration for unsolved images with stars.");
+         if(!dual.hasAstrometricSolution)
+         {
+            step("Solving the Dual Band copy…",22);
+            if(!RD_ensureSolution(dual,config.dual.window,mode,"Dual Band",services)){owned.forEach(RD_closeOwned);return null;}
+         }
+         if(!dual.hasAstrometricSolution)throw new Error("Dual Band requires a valid astrometric solution before coordinate registration. Image Solver did not produce one; originals are unchanged. For unsolved starless images, provide a solved image first.");
          var meta=new AstrometricMetadata;meta.ExtractMetadata(reference);
          step("Reprojecting Dual Band onto RGB…",30);
          var projected=own((new ImageReprojection(InterpolationAlgorithm.Auto,.3,"_rd")).reprojectedImage(meta,dual));projected.hide();
@@ -411,7 +451,7 @@ class RD_PreviewDialog extends Dialog
 constructor(config,services)
 {
    super();var self=this;this.busy=false;this.cursor=new Cursor(StdCursor_Arrow);this.onClose=function(){return !self.busy;};this.config=config;this.services=services;this.state={reference:null,result:null,accepted:false};
-   this.windowTitle="SPCC-calibrated preview · v0.15.7";
+   this.windowTitle="SPCC-calibrated preview · v0.15.9";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function pane()
    {
@@ -686,7 +726,7 @@ class RD_Dialog extends Dialog
 constructor()
 {
    super();var self=this;
-   this.windowTitle="RGB Ha Blend · v0.15.7";
+   this.windowTitle="RGB Ha Blend · v0.15.9";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function choose(list)
    {
@@ -723,14 +763,14 @@ constructor()
       catch(e){new MessageBox(String(e),"SPCC settings",StdIcon_Error,StdButton_Ok).execute();}
    };
    this.preparation=label("1. Before starting: RGB and Dual Band must be linear, gradient-corrected and color-calibrated. Registration and common-field cropping are performed on copies.");
-   this.registration=new ComboBox(this);this.registration.addItem("Align using stars");this.registration.addItem("Align using astrometry");this.registration.addItem("Images are already aligned");
-   this.registration.toolTip="RGB defines the reference grid. Star registration creates a geometric coverage mask; the largest valid common rectangle is cropped from both copies. Coordinates mode requires existing Dual Band astrometry. Already registered trusts your confirmation and retains the full field, including any pre-existing padding.";
+   this.registration=new ComboBox(this);this.registration.addItem("Blind solving");this.registration.addItem("ImageSolver");this.registration.addItem("Stars");this.registration.addItem("Already solved");this.registration.currentItem=2;
+   this.registration.toolTip="Blind solving: solve missing astrometry with ImageSolver fallback. ImageSolver: manual solving then reprojection. Stars: stellar registration; RGB needs astrometry for SPCC. Already solved: require both solutions and reproject. Originals remain unchanged.";
    this.okButton=new PushButton(this);this.okButton.text="6. Open preview";
    this.okButton.onClick=function()
    {
       try
       {
-         var config={registration:["Stars","Coordinates","Registered"][self.registration.currentItem],rgb:self.rgb.currentView,dual:self.dual.currentView,id:self.idEdit.text.trim(),spcc:self.spccProcess,intensity:self.previewIntensity===undefined?3:self.previewIntensity};
+         var config={registration:["Blind","Coordinates","Stars","Solved"][self.registration.currentItem],rgb:self.rgb.currentView,dual:self.dual.currentView,id:self.idEdit.text.trim(),spcc:self.spccProcess,intensity:self.previewIntensity===undefined?3:self.previewIntensity};
          RD_validate(config.rgb,config.dual,config.id);RD_getSPCC(config.spcc);self.config=config;self.ok();
       }catch(e){new MessageBox(String(e),"Review inputs",StdIcon_Warning,StdButton_Ok).execute();}
    };
@@ -740,7 +780,7 @@ constructor()
    this.sizer=new VerticalSizer;this.sizer.margin=12;this.sizer.spacing=8;
    var items=[this.preparation,this.rgbRow,this.dualRow,this.noiseRecommendation,label("Registration and automatic common-field crop:"),this.registration,
       label("4. New image name:"),this.idEdit,this.spccSummary,this.configureSPCC,
-      label("RGB is the reference. Its astrometry is reused or solved first. The cropped result retains an updated solution. Each preview update runs SPCC."),
+      label("RGB is the reference. Existing solutions are reused for SPCC. Blind solving and ImageSolver solve missing solutions; Already solved requires both. Each preview update runs SPCC."),
       buttons,label("Copyright © Carlos Rincón 2026")];
    for(var i=0;i<items.length;++i)this.sizer.add(items[i]);
    this.setScaledMinWidth(650);this.adjustToContents();
@@ -773,11 +813,11 @@ var RD_STARTUP_TEXT=[
    "",
    "Both images must be linear, gradient-corrected and color-calibrated. A display STF is allowed.",
    "",
-   "Choose the appropriate alignment method. Starless images require valid astrometric solutions.",
+   "Choose Blind solving, ImageSolver, Stars or Already solved. Starless images require valid astrometric solutions.",
    "",
    "The script aligns and crops copies of your inputs as needed, adds the Ha signal and applies Spectrophotometric Color Calibration (SPCC) using your selected settings.",
    "",
-   "Output: a new linear RGB + Ha image, calibrated with SPCC and with a valid astrometric solution. If the RGB input is not already solved, the script opens Image Solver to obtain the solution. Your original images remain unchanged. Save the result manually.",
+   "Output: a new linear RGB + Ha image, calibrated with SPCC and with a valid astrometric solution. Existing solutions are reused for SPCC. Blind solving attempts missing solutions and offers ImageSolver when unavailable or unsuccessful. ImageSolver resolves missing solutions interactively. Stars only needs an RGB solution for SPCC; Already solved requires both input solutions. Your original images remain unchanged. Save the result manually.",
    "",
    "Copyright \u00a9 Carlos Rinc\u00f3n 2026"
 ].join("\n");
@@ -796,3 +836,4 @@ try
 }
 catch(e){console.criticalln(String(e));new MessageBox(String(e),"RGB Ha Blend: error",StdIcon_Error,StdButton_Ok).execute();}
 #endif
+
