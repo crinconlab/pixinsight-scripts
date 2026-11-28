@@ -1,6 +1,6 @@
 {
   "collection": "C_Rinconlab",
-  "version": "2026.11.27",
+  "version": "2026.11.28",
   "targetPixInsight": "1.9.6",
   "status": "source signatures verified",
   "scripts": [
@@ -16,8 +16,8 @@
     },
     {
       "script": "Mezcla_Focales.js",
-      "version": "0.11.13",
-      "sha256": "011cc522a45efdc6a0c4015847e17c4e3bf636abf533dee4a0223b9e83047db2"
+      "version": "0.11.14",
+      "sha256": "7458e09b99123929367239650e648d82d02ab7ed521da3e21d60442a55de4e6d"
     },
     {
       "script": "PolyMask_EN.js",

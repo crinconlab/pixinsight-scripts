@@ -4,12 +4,12 @@
       <p>PixInsight scripts — crinconlab</p>
    </description>
    <platform os="all" arch="noarch" version="1.9.6:1.9.6">
-      <package fileName="crinconlab-scripts-2026.11.27-65db7faa7a954ef8.zip" sha1="4c016e6b32d8f095b556d9f9bf1233e83b788571" type="script" releaseDate="20261127">
-         <title>C_Rinconlab Scripts 2026.11.27</title>
+      <package fileName="crinconlab-scripts-2026.11.28-65eb9bc823d92958.zip" sha1="aafc721925501dad969cdcaae897b37d81224ec7" type="script" releaseDate="20261128">
+         <title>C_Rinconlab Scripts 2026.11.28</title>
          <description>
-            <p>RGB Ha Blend 0.15.9: four alignment modes, automatic Dual Band solving and ImageSolver fallback. PolyMask 1.0.1; Focal Length Blend 0.11.13; Header Editor 1.0.1. PixInsight 1.9.6.</p>
+            <p>Focal Length Blend 0.11.14: column polygon filling. RGB Ha Blend 0.15.9; PolyMask 1.0.1; Header Editor 1.0.1. PixInsight 1.9.6.</p>
          </description>
       </package>
    </platform>
 </xri>
-<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-11-27T17:53:53.634Z" encoding="Base64">qTFoob3SjvhzouczjWGjoWGNd4OBgRexJpVMKsgovpkGGdw1i88VAfK1aIF0rTDsK+QMKwa5KbTjxMA1fp5VDA==</Signature>
+<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-11-28T18:20:15.114Z" encoding="Base64">6eL4KpO3OWEY71Gab7InONbGTiHZOiHMaByOi2620LdzTNBX4CC+LTwTco5i8cBDSdJYfx4rhldMfiZWqY6zDw==</Signature>

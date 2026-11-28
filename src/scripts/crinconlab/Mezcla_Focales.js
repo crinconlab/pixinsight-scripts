@@ -1,5 +1,5 @@
 // Copyright © Carlos Rincón 2026
-// Local test build: native regression checks passed; manual validation of this revision is pending.
+// Column polygon filling; native equivalence checks passed and manual use validated by the author.
 #engine v8
 #include "ProtectedPaths.jsh"
 #include <pjsr/StdIcon.jsh>
@@ -14,7 +14,7 @@ CoreApplication.ensureMinimumVersion(1,9,5);
 #include <../src/scripts/ImageSolver/ImageSolver.js>
 #feature-id CrinconlabMezclaFocales : Crinconlab > Focal Length Blend
 #feature-icon icons/Mezcla_Focales_orange_v2.svg
-#feature-info Astrometric preparation, StarXTerminator separation and selectable native MLT detail injection on a fixed short-focal canvas. Version 0.11.13. Copyright &copy; Carlos Rinc&oacute;n 2026. Local test build: native regression checks passed; manual validation of this revision is pending.
+#feature-info Astrometric preparation, StarXTerminator separation and selectable native MLT detail injection on a fixed short-focal canvas. Version 0.11.14. Copyright &copy; Carlos Rinc&oacute;n 2026. Column polygon filling; native equivalence checks passed and manual use validated by the author.
 
 
 #include <pjsr/astrometry/ImageReprojection.js>
@@ -26,7 +26,7 @@ CoreApplication.ensureMinimumVersion(1,9,5);
  * Default: inject selected native MLT detail layers. Gaussian-band replacement
  * remains available as an alternative.
  */
-var MF_VERSION = "0.11.13";
+var MF_VERSION = "0.11.14";
 
 function MF_clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 function MF_number(value, name, low, high)
@@ -441,22 +441,33 @@ function MF_defaultCircle(footprint,width,height)
    for(var k=0;k<32;++k){var angle=2*Math.PI*k/32;result.push({x:best.x+0.94*best.r*Math.cos(angle),y:best.y+0.94*best.r*Math.sin(angle)});}
    return MF_polygon(result,width,height);
 }
+// Column rasterizer preserving the original pixel-centre even-odd rule.
 function MF_polygonMask(reference,vertices,work)
 {
-   MF_assertView(reference,"Long-focal-length detail");
-   var points=MF_polygon(vertices,reference.image.width,reference.image.height),inside="0";
-   // Even-odd ray crossing rule, evaluated at each pixel center.
-   // Skip horizontal edges to avoid division by zero in PixelMath.
-   for (var i=0;i<points.length;++i)
-   {
-      var a=points[i],b=points[(i+1)%points.length];
-      if (a.y===b.y) continue;
-      var crossing="((("+a.y+">(y()+0.5)) != ("+b.y+">(y()+0.5))) && "+
-         "((x()+0.5)<("+a.x+"+((y()+0.5)-"+a.y+")*("+(b.x-a.x)+")/("+(b.y-a.y)+"))))";
-      inside="("+inside+" != "+crossing+")";
+ MF_assertView(reference,"Long-focal-length detail");
+ var width=reference.image.width,height=reference.image.height;
+ var points=MF_polygon(vertices,width,height);
+ var win=work.own(new ImageWindow(width,height,1,32,true,false,MF_unique('CoberturaColumnas')));
+ function inside(x,y){var odd=false;for(var k=0;k<points.length;++k){var a=points[k],b=points[(k+1)%points.length];if((a.y>y)!=(b.y>y)&&x<a.x+(y-a.y)*(b.x-a.x)/(b.y-a.y))odd=!odd;}return odd;}
+ win.mainView.beginProcess(UndoFlag_NoSwapFile);
+ try{
+  var image=win.mainView.image;image.fill(0);
+  var minX=width,maxX=0;points.forEach(function(p){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);});
+  for(var x=Math.max(0,Math.ceil(minX-.5));x<Math.min(width,Math.ceil(maxX-.5));++x){
+   var cx=x+.5,hits=[];
+   for(var i=0;i<points.length;++i){var a=points[i],b=points[(i+1)%points.length];if((a.x>cx)!=(b.x>cx))hits.push(a.y+(cx-a.x)*(b.y-a.y)/(b.x-a.x));}
+   hits.sort(function(a,b){return a-b;});
+   for(var j=0;j+1<hits.length;j+=2){
+    var lo=Math.max(0,Math.ceil(hits[j]-.5)),hi=Math.min(height,Math.ceil(hits[j+1]-.5));
+    if(hi>lo)image.fill(1,new Rect(x,lo,x+1,hi),0);
    }
-   return MF_math("iif("+inside+",1,0)",reference,work,"CoberturaPoligonal",false);
+   // Resolve pixel centres exactly on contour edges with the original rule.
+   hits.forEach(function(y){var row=Math.floor(y-.5);for(var r=Math.max(0,row);r<=Math.min(height-1,row+1);++r)image.fill(inside(cx,r+.5)?1:0,new Rect(x,r,x+1,r+1),0);});
+  }
+ }finally{win.mainView.endProcess();}
+ return win;
 }
+
 // Shared mask-preview and final-blend calculation. Keep support hard-edged;
 // apply the symmetric transition exactly once.
 // Exact squared Euclidean distance to the nearest black support pixel.
@@ -1146,14 +1157,15 @@ MF_Camera.prototype.pan=function(dx,dy,w,h)
 };
 
 var MF_HELP = [
-   "# Focal Length Blend \u2014 0.11.13, preliminary release",
+   "# Focal Length Blend \u2014 0.11.14",
    "",
    "MANUAL VALIDATION",
-   "Local test build: native regression checks passed; manual validation of this revision is pending.",
+   "Column polygon filling; native equivalence checks passed and manual use validated by the author.",
    "",
    "Copyright \u00a9 Carlos Rinc\u00f3n 2026",
    "",
-   "## Version 0.11.13",
+   "## Version 0.11.14 — column polygon filling",
+   "Polygon masks now use the column rasterizer from PolyMask instead of a per-pixel PixelMath crossing expression. Pixel-centre membership, symmetric Gaussian transition and astrometric coverage limiting are preserved. Native comparisons were identical for five test contours, before and after feathering. The author validated the candidate with real images.",
    "Symmetric Gaussian feathering extends inside and outside each polygon. The astrometric coverage ramp is smoothed to avoid nearest-edge diagonal creases. The created mask matches its preview and is reused without a second blur. Comparison controls restore their arrow cursor after success or failure; native MLT layers are cached while intensity and gain change. Valid astrometric coverage is still protected. Shift + left drag remains the pan gesture.",
    "",
    "## Before you start",
@@ -2158,5 +2170,6 @@ function MF_main()
 try { MF_main(); }
 catch (e) { new MessageBox(String(e),"Focal Length Blend",StdIcon_Error,StdButton_Ok).execute(); }
 #endif
+
 
 

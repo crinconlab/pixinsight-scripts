@@ -1,5 +1,14 @@
 # C_Rinconlab PixInsight Scripts
 
+## Signed update 2026.11.28 — Focal Length Blend 0.11.14
+
+Focal Length Blend now fills polygon masks by columns, using the rasterizer from PolyMask instead of a per-pixel PixelMath edge-crossing expression. Pixel-centre inclusion, concave contours, symmetric Gaussian transition and astrometric coverage limiting are preserved. Five native comparisons produced identical hard and feathered masks; the author also validated the candidate with real images.
+
+The package retains RGB Ha Blend 0.15.9, PolyMask 1.0.1 and Header Editor 1.0.1. All six source/code signatures and the update-index signature are verified in PixInsight 1.9.6 build 1719. Update through **Resources → Updates → Check for Updates**; the repository address is unchanged.
+
+[Release notes and validation](docs/releases/2026.11.28/RELEASE_NOTES.txt)
+
+
 ## Signed update 2026.11.27 — RGB Ha Blend 0.15.9
 
 RGB Ha Blend now offers **Blind solving**, **ImageSolver**, **Stars** (default), and **Already solved**. Missing astrometry can be resolved on temporary input copies; blind-solving failures or an unavailable index offer manual ImageSolver. Existing solutions are reused for SPCC and adjusted for common-field cropping. No automatic database downloads are introduced. Already solved still reprojects the images; it does not mean already aligned.

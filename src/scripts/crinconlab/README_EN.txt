@@ -20,3 +20,5 @@ remains pending author clarification and is not implemented.
 Copyright Carlos Rincón 2026
 
 RGB Ha Blend 0.15.9: Blind solving, ImageSolver, Stars (default), Already solved. Existing astrometry is reused for SPCC. Missing/failed blind solving offers manual ImageSolver. No database downloads. Originals remain unchanged.
+
+Focal Length Blend 0.11.14: column polygon filling matching PolyMask. Native comparisons preserve the hard mask and symmetric transition. Other processing is unchanged.

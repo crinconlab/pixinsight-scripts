@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "shape": 0,
+      "hardEqual": true,
+      "featherMaxDifference": 0
+    },
+    {
+      "shape": 1,
+      "hardEqual": true,
+      "featherMaxDifference": 0
+    },
+    {
+      "shape": 2,
+      "hardEqual": true,
+      "featherMaxDifference": 0
+    },
+    {
+      "shape": 3,
+      "hardEqual": true,
+      "featherMaxDifference": 0
+    },
+    {
+      "shape": 4,
+      "hardEqual": true,
+      "featherMaxDifference": 0
+    }
+  ]
+}

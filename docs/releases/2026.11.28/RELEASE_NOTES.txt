@@ -1,0 +1,5 @@
+Suite 2026.11.28 — Focal Length Blend 0.11.14
+
+Polygon masks are filled by columns using the PolyMask rasterizer. The per-pixel PixelMath edge-crossing expression is replaced. Pixel-centre inclusion, concave contours, symmetric feathering, astrometric coverage limiting and the blend pipeline are preserved. Five native comparisons gave identical hard and feathered masks. The author confirmed manual success on real images.
+
+Retains RGB Ha Blend 0.15.9, PolyMask 1.0.1 and Header Editor 1.0.1. No simulation or test-only failure injection is included.

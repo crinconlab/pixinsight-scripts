@@ -1,14 +1,13 @@
-# Focal Length Blend — 0.11.13, preliminary release
+# Focal Length Blend — 0.11.14
 
-VALIDATION
-Earlier workflows were manually validated by Carlos Rincon. The coverage-ramp change in 0.11.13 requires confirmation with the affected real image.
+MANUAL VALIDATION
+Column polygon filling; native equivalence checks passed and manual use validated by the author.
 
 Copyright © Carlos Rincón 2026
 
-## Version 0.11.13
-The coverage safety ramp is now derived from Gaussian-smoothed coverage with a smoothstep mapping, avoiding diagonal ridges produced by nearest-edge distance. The output stays exactly zero outside valid coverage. Polygon feathering remains symmetric. Keep the polygon away from registration edges; a wide transition near the footprint can still be shaped by the footprint.
-
-Symmetric Gaussian feathering extends inside and outside each polygon. The created mask now matches its preview and is used without a second blur. Comparison starts after its dialog opens, restores controls after errors, and caches native MLT layers while intensity and gain change. Valid astrometric coverage is still protected. Shift + left drag remains the pan gesture.
+## Version 0.11.14 — column polygon filling
+Polygon masks now use the column rasterizer from PolyMask instead of a per-pixel PixelMath crossing expression. Pixel-centre membership, symmetric Gaussian transition and astrometric coverage limiting are preserved. Native comparisons were identical for five test contours, before and after feathering. The author validated the candidate with real images.
+Symmetric Gaussian feathering extends inside and outside each polygon. The astrometric coverage ramp is smoothed to avoid nearest-edge diagonal creases. The created mask matches its preview and is reused without a second blur. Comparison controls restore their arrow cursor after success or failure; native MLT layers are cached while intensity and gain change. Valid astrometric coverage is still protected. Shift + left drag remains the pan gesture.
 
 ## Before you start
 
