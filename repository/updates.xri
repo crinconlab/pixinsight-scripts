@@ -4,12 +4,12 @@
       <p>PixInsight scripts — crinconlab</p>
    </description>
    <platform os="all" arch="noarch" version="1.9.6:1.9.6">
-      <package fileName="crinconlab-scripts-2026.11.28-65eb9bc823d92958.zip" sha1="aafc721925501dad969cdcaae897b37d81224ec7" type="script" releaseDate="20261128">
-         <title>C_Rinconlab Scripts 2026.11.28</title>
+      <package fileName="crinconlab-scripts-2026.11.29-8c0d260c684139e4.zip" sha1="cf0281a6ec71895cdab57b7f948dac72fd33fa6e" type="script" releaseDate="20261129">
+         <title>C_Rinconlab Scripts 2026.11.29</title>
          <description>
-            <p>Focal Length Blend 0.11.14: column polygon filling. RGB Ha Blend 0.15.9; PolyMask 1.0.1; Header Editor 1.0.1. PixInsight 1.9.6.</p>
+            <p>Views Propagator 1.0.0: copy selected preview names and rectangles to compatible open images. Focal Length Blend 0.11.14; RGB Ha Blend 0.15.9; PolyMask 1.0.1; Header Editor 1.0.1. PixInsight 1.9.6.</p>
          </description>
       </package>
    </platform>
 </xri>
-<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-11-28T18:20:15.114Z" encoding="Base64">6eL4KpO3OWEY71Gab7InONbGTiHZOiHMaByOi2620LdzTNBX4CC+LTwTco5i8cBDSdJYfx4rhldMfiZWqY6zDw==</Signature>
+<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-11-29T11:55:44.977Z" encoding="Base64">9KU7uOPmFY7gayAKJf4CGUSXSUpx6PW4qI7S+HIXoK1zA4y1Y2OUE41MmjBizUTKuTi86gw44dPUVVJYsUNkBg==</Signature>

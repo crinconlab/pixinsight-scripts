@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "messages": [
+    "Done.\nDestinations: 1\nSelected source previews: 1\nCreated or replaced: 1\nReplaced: 0\nAlready identical: 0\nConflicts skipped: 0"
+  ],
+  "checks": [
+    "source previews listed",
+    "different dimensions excluded",
+    "selected preview copied",
+    "native rectangle preserved",
+    "main pixels unchanged"
+  ]
+}

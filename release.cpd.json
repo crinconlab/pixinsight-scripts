@@ -1,8 +1,8 @@
 {
   "package_id": "crinconlab-scripts",
-  "version": "2026.11.28",
+  "version": "2026.11.29",
   "title": "C_Rinconlab Scripts",
-  "description": "Focal Length Blend 0.11.14: column polygon filling. RGB Ha Blend 0.15.9; PolyMask 1.0.1; Header Editor 1.0.1. PixInsight 1.9.6.",
+  "description": "Views Propagator 1.0.0: copy selected preview names and rectangles to compatible open images. Focal Length Blend 0.11.14; RGB Ha Blend 0.15.9; PolyMask 1.0.1; Header Editor 1.0.1. PixInsight 1.9.6.",
   "pixinsight_versions": "1.9.6:1.9.6",
   "files": [
     "scripts/crinconlab/FITS_XISF_Header_Editor_EN.js",
@@ -33,13 +33,18 @@
     "scripts/crinconlab/manuals/Sample_Image_Usage_Terms_EN.txt",
     "scripts/crinconlab/manuals/Tutorial_Notes_ES.txt",
     "scripts/crinconlab/PolyMask_EN.xsgn",
-    "scripts/crinconlab/PolyMaskProjects.xsgn"
+    "scripts/crinconlab/PolyMaskProjects.xsgn",
+    "scripts/crinconlab/Views_Propagator.js",
+    "scripts/crinconlab/Views_Propagator.xsgn",
+    "scripts/crinconlab/icons/views_propagator_orange.svg",
+    "scripts/crinconlab/manuals/Views_Propagator_Manual_EN.txt"
   ],
   "entrypoints": [
     "scripts/crinconlab/FITS_XISF_Header_Editor_EN.js",
     "scripts/crinconlab/RGB_Ha_Blend.js",
     "scripts/crinconlab/Mezcla_Focales.js",
-    "scripts/crinconlab/PolyMask_EN.js"
+    "scripts/crinconlab/PolyMask_EN.js",
+    "scripts/crinconlab/Views_Propagator.js"
   ],
-  "release_tag": "suite-2026.11.28"
+  "release_tag": "suite-2026.11.29"
 }

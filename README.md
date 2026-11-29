@@ -1,5 +1,18 @@
 # C_Rinconlab PixInsight Scripts
 
+## Signed update 2026.11.29 — Views Propagator 1.0.0
+
+Adds **Views Propagator**, available under **Script → Crinconlab → Views Propagator**. Copy selected preview names and pixel rectangles to compatible open images with the same dimensions. Main-image pixels and processed preview contents are not copied. Equal dimensions do not guarantee alignment.
+
+Conflicting same-name previews are skipped by default. Optional replacement deletes existing preview edits; the script reports partial completion if a runtime error interrupts copying. It does not save files automatically. The propagation logic is retained from the author-validated 0.1.3 version, with release metadata, the approved orange SVG icon, copyright and manual added.
+
+All seven source/code signatures and the update-index signature are verified in PixInsight 1.9.6 build 1719. Native checks confirmed preview selection, rectangle preservation, exclusion of incompatible dimensions and unchanged main-image pixels.
+
+The package retains Focal Length Blend 0.11.14, RGB Ha Blend 0.15.9, PolyMask 1.0.1 and Header Editor 1.0.1. Update through **Resources → Updates → Check for Updates**; the repository address is unchanged.
+
+[Views Propagator manual](src/scripts/crinconlab/manuals/Views_Propagator_Manual_EN.txt) · [Release notes and validation](docs/releases/2026.11.29/RELEASE_NOTES.txt)
+
+
 ## Signed update 2026.11.28 — Focal Length Blend 0.11.14
 
 Focal Length Blend now fills polygon masks by columns, using the rasterizer from PolyMask instead of a per-pixel PixelMath edge-crossing expression. Pixel-centre inclusion, concave contours, symmetric Gaussian transition and astrometric coverage limiting are preserved. Five native comparisons produced identical hard and feathered masks; the author also validated the candidate with real images.

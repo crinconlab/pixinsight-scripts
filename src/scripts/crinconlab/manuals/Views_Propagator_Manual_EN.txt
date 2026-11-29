@@ -1,0 +1,50 @@
+VIEWS PROPAGATOR 1.0.0
+Copyright © Carlos Rincón 2026
+
+PURPOSE
+Copy selected preview names and pixel rectangles from one open image to other
+compatible open images. Main-image pixels and processed preview contents are
+not copied or changed. This is not astrometric registration or image resampling.
+
+REQUIREMENTS
+The script requires PixInsight 1.9.4 or later with V8. The suite distribution is
+validated for PixInsight 1.9.6. Open a source with at least one named preview and
+at least one destination with exactly the same width and height. Equal image
+dimensions do not prove that images are aligned; verify correspondence yourself.
+
+USE
+1. Launch Script > Crinconlab > Views Propagator.
+2. Select the source image. Its previews are initially all checked.
+3. Check only the source previews to copy. Select/Deselect all controls are
+   available. Changing source rebuilds both lists and clears destination choices.
+4. Check the destination images. Different-size destinations are not selectable.
+5. Normally leave replacement disabled. Enable replacement only when you accept
+   losing edits to conflicting existing previews with the same name.
+6. Click Propagate. Review the summary and Process Console.
+
+EXISTING PREVIEWS
+A preview with the same name and rectangle is left unchanged. With replacement
+off, a same-name preview with a different rectangle is skipped. With replacement
+on, that preview is deleted and recreated with the source geometry. Processed
+preview pixels/edits are lost. The script attempts to restore its old rectangle
+if recreation fails, but cannot restore processed preview contents.
+
+FAILURES AND CANCELLATION
+Cancel before propagation changes nothing. Source definitions and destination
+geometry are checked before work begins. If a runtime error occurs after copying
+has started, earlier successful copies remain; there is no transaction-wide
+rollback. Review the console and existing previews before retrying.
+
+SAVING
+The script does not save files or projects automatically. Save your work using
+the appropriate PixInsight workflow if you need to preserve the preview setup.
+
+INSTALLATION
+Use the signed suite update through Resources > Updates > Check for Updates.
+For a standalone installation, retain Views_Propagator.js and its matching public
+Views_Propagator.xsgn signature, plus icons/views_propagator_orange.svg. Do not
+register an extra test copy with the same feature identifier.
+
+VERSION 1.0.0
+Publication of the author-validated 0.1.3 propagation logic under the Views
+Propagator name, with feature registration, approved icon, copyright and manual.
