@@ -10,11 +10,26 @@
 #include <pjsr/UndoFlag.jsh>
 CoreApplication.ensureMinimumVersion(1,9,5);
 #define SETTINGS_MODULE "Crinconlab/FocalLengthBlend"
-#define USE_SOLVER_LIBRARY
-#include <../src/scripts/ImageSolver/ImageSolver.js>
+// Use the shared solving engine directly; do not include ImageSolver's entry point.
+#include <pjsr/astrometry/ImageSolverEngine.js>
+#include <pjsr/astrometry/SearchCoordinatesDialog.js>
+#include <pjsr/astrometry/CatalogDownloaderDialog.js>
+#include <pjsr/astrometry/ProjectionConfigurationDialog.js>
+#include <pjsr/astrometry/UtilityControls.js>
+#include <pjsr/astrometry/VizierMirrorDialog.js>
+#include <pjsr/utility/ScriptErrors.js>
+#include <pjsr/controls/DateTimeEditor.js>
+#include <pjsr/controls/GeodeticCoordinatesEditor.js>
+#undef TITLE
+#undef VERSION
+#define TITLE "ImageSolver"
+#define VERSION __PJSR_IMAGE_SOLVER_VERSION
+#include <../src/scripts/ImageSolver/ImageSolverDialog.js>
+#undef VERSION
+#undef TITLE
 #feature-id CrinconlabMezclaFocales : Crinconlab > Focal Length Blend
 #feature-icon icons/Mezcla_Focales_orange_v2.svg
-#feature-info Astrometric preparation, StarXTerminator separation and selectable native MLT detail injection on a fixed short-focal canvas. Version 0.11.14. Copyright &copy; Carlos Rinc&oacute;n 2026. Column polygon filling; native equivalence checks passed and manual use validated by the author.
+#feature-info Astrometric preparation, StarXTerminator separation and selectable native MLT detail injection on a fixed short-focal canvas. Version 0.11.15. Copyright &copy; Carlos Rinc&oacute;n 2026. Column polygon filling; native equivalence checks passed and manual use validated by the author.
 
 
 #include <pjsr/astrometry/ImageReprojection.js>
@@ -26,7 +41,7 @@ CoreApplication.ensureMinimumVersion(1,9,5);
  * Default: inject selected native MLT detail layers. Gaussian-band replacement
  * remains available as an alternative.
  */
-var MF_VERSION = "0.11.14";
+var MF_VERSION = "0.11.15";
 
 function MF_clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 function MF_number(value, name, low, high)
@@ -228,6 +243,8 @@ function MF_solveInput(window,source,role)
    var dialog=new ImageSolverDialog(engine.solverCfg,engine.metadata,true);
    if(!dialog.execute())return false;
    engine.solverCfg=dialog.solverCfg;engine.solverCfg.useActive=true;engine.metadata=dialog.metadata;
+   engine.userSeed={coordinates:!!(engine.userSeed && engine.userSeed.coordinates) || !!dialog.coordsEdited,
+                    scale:!!(engine.userSeed && engine.userSeed.scale) || !!dialog.scaleEdited};
    engine.solveImage(window);
    if(!window.hasAstrometricSolution)throw new Error("Image Solver could not solve "+source.mainView.id+". Solving requires stars; a starless image must already have a valid astrometric solution.");
    return true;
@@ -1157,14 +1174,14 @@ MF_Camera.prototype.pan=function(dx,dy,w,h)
 };
 
 var MF_HELP = [
-   "# Focal Length Blend \u2014 0.11.14",
+   "# Focal Length Blend \u2014 0.11.15",
    "",
    "MANUAL VALIDATION",
    "Column polygon filling; native equivalence checks passed and manual use validated by the author.",
    "",
    "Copyright \u00a9 Carlos Rinc\u00f3n 2026",
    "",
-   "## Version 0.11.14 — column polygon filling",
+   "## Version 0.11.15 — column polygon filling",
    "Polygon masks now use the column rasterizer from PolyMask instead of a per-pixel PixelMath crossing expression. Pixel-centre membership, symmetric Gaussian transition and astrometric coverage limiting are preserved. Native comparisons were identical for five test contours, before and after feathering. The author validated the candidate with real images.",
    "Symmetric Gaussian feathering extends inside and outside each polygon. The astrometric coverage ramp is smoothed to avoid nearest-edge diagonal creases. The created mask matches its preview and is reused without a second blur. Comparison controls restore their arrow cursor after success or failure; native MLT layers are cached while intensity and gain change. Valid astrometric coverage is still protected. Shift + left drag remains the pan gesture.",
    "",

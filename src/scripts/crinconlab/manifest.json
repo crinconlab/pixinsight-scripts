@@ -1,8 +1,8 @@
 {
   "collection": "C_Rinconlab",
-  "version": "2026.11.29",
+  "version": "2026.12.12",
   "targetPixInsight": "1.9.6",
-  "status": "source signatures verified",
+  "status": "Signed sources validated on PixInsight 1.9.6 build 1723",
   "scripts": [
     {
       "script": "FITS_XISF_Header_Editor_EN.js",
@@ -11,13 +11,13 @@
     },
     {
       "script": "RGB_Ha_Blend.js",
-      "version": "0.15.9",
-      "sha256": "a42082d0fea0eb7d4f8c49b97272cbac393692b6cd35945bea2e79d1946bc6b3"
+      "version": "0.15.10",
+      "sha256": "d42a1208b64cfd89df864ba6d23d54371cb74edd770c635e524f19e92445e763"
     },
     {
       "script": "Mezcla_Focales.js",
-      "version": "0.11.14",
-      "sha256": "7458e09b99123929367239650e648d82d02ab7ed521da3e21d60442a55de4e6d"
+      "version": "0.11.15",
+      "sha256": "b2c24a04c936dd4f10bdcb8a46cbec2a3ecc19a14f2262c0fca87256ee6b1bbb"
     },
     {
       "script": "PolyMask_EN.js",
@@ -30,7 +30,6 @@
       "sha256": "98f55730f00d7de56f3166f18403f0059b6dcaa58089d6b39c394a61cf7d4aac"
     }
   ],
-  "filesToSign": [],
-  "sourceSigningStatus": "All seven source signatures verified in PixInsight 1.9.6 build 1719",
-  "distribution": "Signed update package; see repository/updates.xri"
+  "sourceSigningStatus": "Verified valid for both corrected scripts",
+  "distribution": "PixInsight update repository"
 }

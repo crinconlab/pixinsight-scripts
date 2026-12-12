@@ -1,0 +1,24 @@
+{
+  "pixinsight": "1.9.6 build 1723",
+  "solverEngine": "6.7.0",
+  "scripts": {
+    "RGB_Ha_Blend.js": {
+      "ok": true,
+      "engineVersion": "6.7.0",
+      "solverTitle": "ImageSolver",
+      "scriptTitle": "RGB Ha Blend \u00b7 v0.15.10",
+      "blindAPI": true,
+      "editedSeedFlags": true
+    },
+    "Mezcla_Focales.js": {
+      "ok": true,
+      "engineVersion": "6.7.0",
+      "solverTitle": "ImageSolver",
+      "scriptTitle": "Focal Length Blend \u00b7 0.11.15 \u00b7 local",
+      "blindAPI": true,
+      "editedSeedFlags": true
+    }
+  },
+  "fullImageSolve": "Pending author validation",
+  "signatureStatus": "All five entrypoints and update index verified valid in PixInsight"
+}

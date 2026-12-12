@@ -9,16 +9,31 @@
 #include <pjsr/PropertyAttribute.jsh>
 CoreApplication.ensureMinimumVersion(1,9,6);
 #define SETTINGS_MODULE "Crinconlab/RGBHaBlend"
-#define USE_SOLVER_LIBRARY
-#include <../src/scripts/ImageSolver/ImageSolver.js>
+// Use the shared solving engine directly; do not include ImageSolver's entry point.
+#include <pjsr/astrometry/ImageSolverEngine.js>
+#include <pjsr/astrometry/SearchCoordinatesDialog.js>
+#include <pjsr/astrometry/CatalogDownloaderDialog.js>
+#include <pjsr/astrometry/ProjectionConfigurationDialog.js>
+#include <pjsr/astrometry/UtilityControls.js>
+#include <pjsr/astrometry/VizierMirrorDialog.js>
+#include <pjsr/utility/ScriptErrors.js>
+#include <pjsr/controls/DateTimeEditor.js>
+#include <pjsr/controls/GeodeticCoordinatesEditor.js>
+#undef TITLE
+#undef VERSION
+#define TITLE "ImageSolver"
+#define VERSION __PJSR_IMAGE_SOLVER_VERSION
+#include <../src/scripts/ImageSolver/ImageSolverDialog.js>
+#undef VERSION
+#undef TITLE
 #include <pjsr/astrometry/ImageReprojection.js>
 #feature-id CrinconlabRGBHaBlend : Crinconlab > RGB Ha Blend
 #feature-icon icons/rgb_dualband_orange_v2.svg
-#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.9. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
+#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.10. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
 
 
 var RD_HELP_TEXT=[
-   "RGB HA BLEND \u2014 VERSION 0.15.9",
+   "RGB HA BLEND \u2014 VERSION 0.15.10",
    "Copyright \u00a9 Carlos Rinc\u00f3n 2026",
    "",
    "VALIDATION",
@@ -63,7 +78,7 @@ class RD_HelpDialog extends Dialog
 {
 constructor()
 {
-   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.9";
+   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.10";
    this.manual=new TextBox(this);this.manual.readOnly=true;this.manual.text=RD_HELP_TEXT;
    this.manual.setScaledMinSize(700,460);
    this.exportButton=new PushButton(this);this.exportButton.text="Save manual .txt...";
@@ -133,6 +148,8 @@ function RD_solve(window,seedWindow)
    engine.solverCfg=dialog.solverCfg;engine.solverCfg.useActive=true;
    if(typeof BlindSolverMode!=="undefined")engine.solverCfg.blindSolver=BlindSolverMode.Disabled;
    engine.metadata=dialog.metadata;
+   engine.userSeed={coordinates:!!(engine.userSeed && engine.userSeed.coordinates) || !!dialog.coordsEdited,
+                    scale:!!(engine.userSeed && engine.userSeed.scale) || !!dialog.scaleEdited};
    engine.solveImage(window);
    if(!window.hasAstrometricSolution)throw new Error("Image Solver did not produce an astrometric solution. SPCC will not run; original inputs are unchanged.");
    return true;
@@ -451,7 +468,7 @@ class RD_PreviewDialog extends Dialog
 constructor(config,services)
 {
    super();var self=this;this.busy=false;this.cursor=new Cursor(StdCursor_Arrow);this.onClose=function(){return !self.busy;};this.config=config;this.services=services;this.state={reference:null,result:null,accepted:false};
-   this.windowTitle="SPCC-calibrated preview · v0.15.9";
+   this.windowTitle="SPCC-calibrated preview · v0.15.10";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function pane()
    {
@@ -726,7 +743,7 @@ class RD_Dialog extends Dialog
 constructor()
 {
    super();var self=this;
-   this.windowTitle="RGB Ha Blend · v0.15.9";
+   this.windowTitle="RGB Ha Blend · v0.15.10";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function choose(list)
    {

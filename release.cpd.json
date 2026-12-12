@@ -1,8 +1,8 @@
 {
   "package_id": "crinconlab-scripts",
-  "version": "2026.11.29",
+  "version": "2026.12.12",
   "title": "C_Rinconlab Scripts",
-  "description": "Views Propagator 1.0.0: copy selected preview names and rectangles to compatible open images. Focal Length Blend 0.11.14; RGB Ha Blend 0.15.9; PolyMask 1.0.1; Header Editor 1.0.1. PixInsight 1.9.6.",
+  "description": "Compatibility update for PixInsight 1.9.6 build 1723: RGB Ha Blend 0.15.10 and Focal Length Blend 0.11.15 adapted to ImageSolver 6.7.0 and re-signed. PolyMask 1.0.1; Views Propagator 1.0.0; Header Editor 1.0.1.",
   "pixinsight_versions": "1.9.6:1.9.6",
   "files": [
     "scripts/crinconlab/FITS_XISF_Header_Editor_EN.js",
@@ -46,5 +46,5 @@
     "scripts/crinconlab/PolyMask_EN.js",
     "scripts/crinconlab/Views_Propagator.js"
   ],
-  "release_tag": "suite-2026.11.29"
+  "release_tag": "suite-2026.12.12"
 }

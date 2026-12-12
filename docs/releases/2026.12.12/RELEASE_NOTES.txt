@@ -1,0 +1,7 @@
+Suite 2026.12.12 — PixInsight 1.9.6 build 1723 compatibility update
+RGB Ha Blend 0.15.10; Focal Length Blend 0.11.15
+Uses shared ImageSolver engine 6.7.0 and official solver-dialog dependencies directly.
+Manual solving forwards coordinate/scale provenance required by the current engine. Blending algorithms and four RGB registration modes unchanged.
+Both corrected scripts re-signed. All five entrypoint signatures and the update index verified valid in PixInsight. Native dialog construction and automated solver-flow checks passed.
+Real catalog solving and output images have not yet been revalidated by the author for this release.
+Update repository URL unchanged.
