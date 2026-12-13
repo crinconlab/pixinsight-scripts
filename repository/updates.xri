@@ -4,12 +4,12 @@
       <p>PixInsight scripts — crinconlab</p>
    </description>
    <platform os="all" arch="noarch" version="1.9.6:1.9.6">
-      <package fileName="crinconlab-scripts-2026.12.13-f558b2425cadc963.zip" sha1="1d36809dfe24f2bc80ae3748412a2b86b6f24d95" type="script" releaseDate="20261213">
-         <title>C_Rinconlab Scripts 2026.12.13</title>
+      <package fileName="crinconlab-scripts-2026.12.13.1-2f179d0813542023.zip" sha1="1d6cdadb421dffa18059cdefd86135cb324fb7b8" type="script" releaseDate="20261213">
+         <title>C_Rinconlab Scripts 2026.12.13.1</title>
          <description>
-            <p>RGB Ha Blend 0.15.11: replace custom progress and preview painting with native Label and official BitmapBox controls. Focal Length Blend 0.11.15; PolyMask 1.0.1; Views Propagator 1.0.0; Header Editor 1.0.1. PixInsight 1.9.6 build 1723.</p>
+            <p>RGB Ha Blend 0.15.12: defer preview painting during native processing and repaint afterwards. SPCC tested on a temporary full-resolution image copy in PixInsight 1.9.6 build 1723. Focal Length Blend 0.11.15; PolyMask 1.0.1; Views Propagator 1.0.0; Header Editor 1.0.1.</p>
          </description>
       </package>
    </platform>
 </xri>
-<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-12-13T17:03:59.993Z" encoding="Base64">Gzw/sy2c89BDrjf3IpncTTBUtPAZ7N8WV7gCU7IP3zGtJJSud523mtW6TZ8s6ojMfekXRwdBSFzy8Ro+UOqtBQ==</Signature>
+<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-12-13T17:44:03.134Z" encoding="Base64">VCeu1/LyFbPewf1NQnl0tUUjJshWS1pODyPBvCvBo9V0dDEgcN5mTm91blmY1dEBxSXBYYqXyPvh4eNEVNNXDw==</Signature>

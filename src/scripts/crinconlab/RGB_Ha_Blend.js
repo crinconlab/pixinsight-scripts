@@ -30,11 +30,11 @@ CoreApplication.ensureMinimumVersion(1,9,6);
 #include <pjsr/astrometry/ImageReprojection.js>
 #feature-id CrinconlabRGBHaBlend : Crinconlab > RGB Ha Blend
 #feature-icon icons/rgb_dualband_orange_v2.svg
-#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.11. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
+#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.12. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
 
 
 var RD_HELP_TEXT=[
-   "RGB HA BLEND \u2014 VERSION 0.15.11",
+   "RGB HA BLEND \u2014 VERSION 0.15.12",
    "Copyright \u00a9 Carlos Rinc\u00f3n 2026",
    "",
    "VALIDATION",
@@ -79,7 +79,7 @@ class RD_HelpDialog extends Dialog
 {
 constructor()
 {
-   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.11";
+   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.12";
    this.manual=new TextBox(this);this.manual.readOnly=true;this.manual.text=RD_HELP_TEXT;
    this.manual.setScaledMinSize(700,460);
    this.exportButton=new PushButton(this);this.exportButton.text="Save manual .txt...";
@@ -465,11 +465,19 @@ class RD_PreviewDialog extends Dialog
 constructor(config,services)
 {
    super();var self=this;this.busy=false;this.cursor=new Cursor(StdCursor_Arrow);this.onClose=function(){return !self.busy;};this.config=config;this.services=services;this.state={reference:null,result:null,accepted:false};
-   this.windowTitle="SPCC-calibrated preview · v0.15.11";
+   this.windowTitle="SPCC-calibrated preview · v0.15.12";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function pane()
    {
       var c=new BitmapBox(self);c.boxCanvasColor=0xff202020;
+      // Native processes may dispatch paint events from a foreign script context.
+      // Defer all Graphics construction until our processing call has returned.
+      const paintBitmap=c.onPaint;
+      c.onPaint=function(x0,y0,x1,y1)
+      {
+         if(self.busy)return;
+         paintBitmap.call(this,x0,y0,x1,y1);
+      };
       c.setScaledMinSize(380,300);return c;
    }
    this.resultPane=pane();this.resultPane.setScaledMinSize(620,420);
@@ -540,7 +548,7 @@ setProcessing(active)
    this.busy=active;this.cursor=new Cursor(active?StdCursor_Wait:StdCursor_Arrow);
    var self=this;
    [this.outputName,this.updateButton,this.cancelButton,this.backButton,this.slider,this.factorEdit,this.linkedRGB].forEach(function(c){c.enabled=!active;});
-   if(active)this.acceptButton.enabled=false;else this.updateFreshness();
+   if(active)this.acceptButton.enabled=false;else{this.updateFreshness();this.resultPane.update();}
    // Flush paint/cursor changes without dispatching new user input mid-transition.
    CoreApplication.processEvents(true);
 }
@@ -729,7 +737,7 @@ class RD_Dialog extends Dialog
 constructor()
 {
    super();var self=this;
-   this.windowTitle="RGB Ha Blend · v0.15.11";
+   this.windowTitle="RGB Ha Blend · v0.15.12";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function choose(list)
    {

@@ -1,0 +1,7 @@
+{
+  "scriptId": "CrinconlabRGBHaBlend",
+  "developerId": "Carlos_Rincon_Astrophoto",
+  "entitlements": "com.pixinsight.security.pjsr.*,com.pixinsight.security.pcl.*",
+  "timestamp": "2026-12-13T17:42:11.059Z",
+  "valid": true
+}

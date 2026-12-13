@@ -1,0 +1,1 @@
+RGB Ha Blend 0.15.12: defer preview paint callbacks while processing. Repaint after leaving busy state, on both success and failure. Native Label progress remains active. Pixel processing and SPCC settings unchanged.
