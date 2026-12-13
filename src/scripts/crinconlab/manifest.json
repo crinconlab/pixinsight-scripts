@@ -1,6 +1,6 @@
 {
   "collection": "C_Rinconlab",
-  "version": "2026.12.12",
+  "version": "2026.12.13",
   "targetPixInsight": "1.9.6",
   "status": "Signed sources validated on PixInsight 1.9.6 build 1723",
   "scripts": [
@@ -11,8 +11,8 @@
     },
     {
       "script": "RGB_Ha_Blend.js",
-      "version": "0.15.10",
-      "sha256": "d42a1208b64cfd89df864ba6d23d54371cb74edd770c635e524f19e92445e763"
+      "version": "0.15.11",
+      "sha256": "0fe752d2408d5373a6a89d88e8b347b0202cb4af4490f9546167ec062661d448"
     },
     {
       "script": "Mezcla_Focales.js",

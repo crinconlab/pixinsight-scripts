@@ -5,6 +5,7 @@
 #include <pjsr/StdIcon.jsh>
 #include <pjsr/StdButton.jsh>
 #include <pjsr/StdCursor.jsh>
+#include <pjsr/controls/BitmapBox.js>
 #include <pjsr/PropertyType.jsh>
 #include <pjsr/PropertyAttribute.jsh>
 CoreApplication.ensureMinimumVersion(1,9,6);
@@ -29,11 +30,11 @@ CoreApplication.ensureMinimumVersion(1,9,6);
 #include <pjsr/astrometry/ImageReprojection.js>
 #feature-id CrinconlabRGBHaBlend : Crinconlab > RGB Ha Blend
 #feature-icon icons/rgb_dualband_orange_v2.svg
-#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.10. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
+#feature-info RGB + Dual Band composition, Image Solver and SPCC. Version 0.15.11. English edition. Copyright &copy; Carlos Rinc&oacute;n 2026. Four registration modes. Author-reported manual validation of all four modes and the simulated missing-index fallback; automated solver-flow checks passed.
 
 
 var RD_HELP_TEXT=[
-   "RGB HA BLEND \u2014 VERSION 0.15.10",
+   "RGB HA BLEND \u2014 VERSION 0.15.11",
    "Copyright \u00a9 Carlos Rinc\u00f3n 2026",
    "",
    "VALIDATION",
@@ -78,7 +79,7 @@ class RD_HelpDialog extends Dialog
 {
 constructor()
 {
-   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.10";
+   super();var self=this;this.windowTitle="Help and instructions · RGB Ha Blend · v0.15.11";
    this.manual=new TextBox(this);this.manual.readOnly=true;this.manual.text=RD_HELP_TEXT;
    this.manual.setScaledMinSize(700,460);
    this.exportButton=new PushButton(this);this.exportButton.text="Save manual .txt...";
@@ -438,28 +439,24 @@ function RD_acceptPreview(config,state,name,value)
    if(!existing.isNull && existing.mainView.id!=state.result.mainView.id)throw new Error("An image already exists with the name "+name);
    state.result.mainView.id=name;state.accepted=true;state.result.show();return state.result;
 }
-class RD_Progress extends Control
+// Native label painting avoids custom Graphics callbacks during SPCC execution.
+class RD_Progress extends Label
 {
 constructor(parent)
 {
    super(parent);this.value=0;
    this.setScaledMinSize(200,24);this.setScaledFixedHeight(24);
    this.toolTip="Task progress by completed processing stages, not elapsed time. Native processes may hold the percentage until they return.";
-   this.onPaint=function()
-   {
-      var g=new Graphics(this);
-      try
-      {
-         g.fillRect(0,0,this.width,this.height,new Brush(0xffe5eaf0));
-         g.fillRect(0,0,Math.round(this.width*this.value/100),this.height,new Brush(0xff78b6f0));
-         g.pen=new Pen(0xff14283c);g.font=this.font;
-         g.drawText(8,this.height-7,this.value+" % · stages");
-      }finally{g.end();}
-   };
+   this.setValue(0);
 }
 setValue(value)
 {
-   this.value=Math.max(0,Math.min(100,Math.round(value)));this.repaint();
+   this.value=Math.max(0,Math.min(100,Math.round(value)));
+   this.text=this.value+" % · stages";
+   var background=this.value===0?"#e5eaf0":this.value===100?"#78b6f0":
+      "qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #78b6f0,stop:"+(this.value/100).toFixed(4)+" #78b6f0,stop:"+((this.value+0.01)/100).toFixed(4)+" #e5eaf0,stop:1 #e5eaf0)";
+   this.styleSheet="QLabel { color: #14283c; padding-left: 8px; background: "+background+"; }";
+   this.repaint();
 }
 }
 
@@ -468,23 +465,12 @@ class RD_PreviewDialog extends Dialog
 constructor(config,services)
 {
    super();var self=this;this.busy=false;this.cursor=new Cursor(StdCursor_Arrow);this.onClose=function(){return !self.busy;};this.config=config;this.services=services;this.state={reference:null,result:null,accepted:false};
-   this.windowTitle="SPCC-calibrated preview · v0.15.10";
+   this.windowTitle="SPCC-calibrated preview · v0.15.11";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function pane()
    {
-      var c=new Control(self);c.bitmap=null;c.setScaledMinSize(380,300);
-      c.onPaint=function()
-      {
-         var g=new Graphics(this);try
-         {
-            g.fillRect(0,0,this.width,this.height,new Brush(0xff202020));
-            if(this.bitmap)
-            {
-               var ratio=Math.min(this.width/this.bitmap.width,this.height/this.bitmap.height),w=Math.round(this.bitmap.width*ratio),h=Math.round(this.bitmap.height*ratio);
-               var x=Math.floor((this.width-w)/2),y=Math.floor((this.height-h)/2);g.drawScaledBitmap(x,y,x+w,y+h,this.bitmap);
-            }
-         }finally{g.end();}
-      };return c;
+      var c=new BitmapBox(self);c.boxCanvasColor=0xff202020;
+      c.setScaledMinSize(380,300);return c;
    }
    this.resultPane=pane();this.resultPane.setScaledMinSize(620,420);
    var columns=new VerticalSizer;columns.spacing=6;
@@ -743,7 +729,7 @@ class RD_Dialog extends Dialog
 constructor()
 {
    super();var self=this;
-   this.windowTitle="RGB Ha Blend · v0.15.10";
+   this.windowTitle="RGB Ha Blend · v0.15.11";
    function label(text){var l=new Label(self);l.text=text;l.wordWrapping=true;return l;}
    function choose(list)
    {

@@ -4,12 +4,12 @@
       <p>PixInsight scripts — crinconlab</p>
    </description>
    <platform os="all" arch="noarch" version="1.9.6:1.9.6">
-      <package fileName="crinconlab-scripts-2026.12.12-f7cbfeec87925cad.zip" sha1="8490c5a5c90be8077126c8d3225d91c58d8255e3" type="script" releaseDate="20261212">
-         <title>C_Rinconlab Scripts 2026.12.12</title>
+      <package fileName="crinconlab-scripts-2026.12.13-f558b2425cadc963.zip" sha1="1d36809dfe24f2bc80ae3748412a2b86b6f24d95" type="script" releaseDate="20261213">
+         <title>C_Rinconlab Scripts 2026.12.13</title>
          <description>
-            <p>Compatibility update for PixInsight 1.9.6 build 1723: RGB Ha Blend 0.15.10 and Focal Length Blend 0.11.15 adapted to ImageSolver 6.7.0 and re-signed. PolyMask 1.0.1; Views Propagator 1.0.0; Header Editor 1.0.1.</p>
+            <p>RGB Ha Blend 0.15.11: replace custom progress and preview painting with native Label and official BitmapBox controls. Focal Length Blend 0.11.15; PolyMask 1.0.1; Views Propagator 1.0.0; Header Editor 1.0.1. PixInsight 1.9.6 build 1723.</p>
          </description>
       </package>
    </platform>
 </xri>
-<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-12-12T17:23:50.006Z" encoding="Base64">dxYpvhLt7/+xFtXZVPevn5exxPNpBqUAQO91NaRfEY+JgbwUBWS3DOA7SHNZCo+ukI+ibar3fw6xySz00UslAw==</Signature>
+<Signature developerId="Carlos_Rincon_Astrophoto" timestamp="2026-12-13T17:03:59.993Z" encoding="Base64">Gzw/sy2c89BDrjf3IpncTTBUtPAZ7N8WV7gCU7IP3zGtJJSud523mtW6TZ8s6ojMfekXRwdBSFzy8Ro+UOqtBQ==</Signature>

@@ -1,0 +1,5 @@
+Suite 2026.12.13 — RGB Ha Blend 0.15.11
+Replace custom progress painting with native Label styling and preview painting with the official BitmapBox control.
+Registration, composition and SPCC processing settings unchanged.
+Source and update index signatures verified in PixInsight 1.9.6 build 1723. Native repaint and solver-flow regression checks passed.
+Full calibration workflow has not yet been retested on real images for this correction. Gaia catalogue configuration is independent.
